@@ -88,15 +88,11 @@ p{margin:0 0 1em}
 .hero h1{margin:18px 0 22px;font-size:clamp(2.1rem,3.5vw,3.15rem)}
 .hero .lede{margin-bottom:34px}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero__media{position:relative;margin:0}
-.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero__facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--text-2)}
 .hero__facts span{display:flex;align-items:center;gap:8px}
 .hero__facts span::before{content:"";width:6px;height:6px;background:var(--shamrock)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero__media.ph{min-height:62vw;order:-1}}
 
-/* stone band: the one textured accent */
-.stone-band{height:26px;background:url(../img/stone-band.svg) center/auto 46px repeat-x;border-top:1px solid #6d6e69;border-bottom:1px solid #6d6e69}
 
 /* ---------- page header (interior) ---------- */
 .page-head{border-bottom:1px solid var(--rule);padding:clamp(48px,7vw,88px) 0 clamp(36px,5vw,56px)}
@@ -264,3 +260,32 @@ code{font-size:.9em}
 .review .svc-row .ph[data-need]::after{content:"Temp photo";font-size:.66rem;padding:3px 6px;right:auto}
 .areas .ph{aspect-ratio:4/3}
 .section--limestone .svc-num{color:var(--forest)}
+
+/* ---------- hero media: video or photo with the proposal form on top ---------- */
+.hero__media{position:relative;display:flex;align-items:center;justify-content:flex-end;padding:clamp(28px,4vw,56px) max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut))) clamp(28px,4vw,56px) clamp(24px,4vw,56px);background:#28302a;overflow:hidden}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,26,24,.10),rgba(24,26,24,.28))}
+.quote-card{position:relative;z-index:2;width:min(100%,430px);background:var(--off);border-top:4px solid var(--forest);padding:26px 26px 20px;box-shadow:0 18px 50px -18px rgba(0,0,0,.55)}
+.quote-card__title{font-size:1.45rem;margin-bottom:4px}
+.quote-card__sub{font-size:.92rem;color:var(--text-2);margin-bottom:16px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-bottom:16px}
+.quote-card .field label{font-size:.82rem;margin-bottom:4px}
+.quote-card .field input,.quote-card .field select{padding:10px 12px;font-size:.95rem}
+.quote-card .btn{width:100%;justify-content:center}
+.quote-card .form-status{font-size:.88rem;margin:10px 0 0}
+.quote-card__alt{font-size:.86rem;color:var(--text-2);margin:8px 0 0;text-align:center}
+@media(max-width:900px){.hero__media{order:1;justify-content:center;min-height:auto;padding:28px var(--gut)}.hero__text{padding-bottom:28px}.hero__media.ph{min-height:auto}}
+@media(max-width:480px){.qgrid{grid-template-columns:1fr}}
+
+/* ---------- property gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.gal{position:relative;margin:0;overflow:hidden;background:var(--limestone)}
+.gal{height:clamp(240px,29vw,400px)}
+.gal:nth-child(1),.gal:nth-child(4){grid-column:span 7}
+.gal:nth-child(2),.gal:nth-child(3){grid-column:span 5}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--off);color:var(--charcoal);font:400 1.02rem var(--serif);padding:10px 16px 10px 0;padding-left:0;border-top-right-radius:0}
+.gal figcaption{padding:10px 18px;}
+@media(max-width:760px){.gal:nth-child(n){grid-column:1/-1;height:auto;aspect-ratio:4/3}}
+.cap{font-size:.86rem;color:var(--text-2);margin:10px 0 0}

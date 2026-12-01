@@ -7,13 +7,11 @@
   });
 })();
 
-// Proposal form. LAUNCH: point the form's action at the GoHighLevel form endpoint (HTTPS)
-// and delete the mailto fallback below.
-(function () {
-  var f = document.getElementById('proposal-form');
-  if (!f) return;
+// Proposal forms (hero card and contact page). LAUNCH: set each form's action to the
+// GoHighLevel form endpoint (HTTPS) and the mailto fallback below stops being used.
+document.querySelectorAll('form[data-proposal]').forEach(function (f) {
   f.addEventListener('submit', function (e) {
-    var status = document.getElementById('form-status');
+    var status = f.querySelector('.form-status');
     if (!f.checkValidity()) {
       e.preventDefault();
       status.className = 'form-status err';
@@ -21,7 +19,7 @@
       var first = f.querySelector(':invalid'); if (first) first.focus();
       return;
     }
-    if (f.getAttribute('action')) return; // real endpoint configured
+    if (f.getAttribute('action')) return;
     e.preventDefault();
     var d = new FormData(f), lines = [];
     d.forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
@@ -29,4 +27,4 @@
     status.className = 'form-status ok';
     status.textContent = 'Thank you. Your email app should open with your request filled in. If it does not, call 972-488-1404.';
   });
-})();
+});

@@ -1,6 +1,6 @@
 # JonMar Services website: launch checklist
 
-Open any page with `class="review"` on the `<body>` tag to see yellow notes and photo labels. They mark every item below. Remove `class="review"` from each page when everything is resolved.
+To see the review notes on any page, add `class="review"` to its `<body>` tag. Yellow notes then mark every open item below.
 
 ## 1. Confirm with Kevin (claims and facts)
 
@@ -44,21 +44,24 @@ Export as WebP, about 1600px wide for large images and 800px for small ones, and
 - [ ] Set `404.html` as the host's not-found page.
 - [ ] Submit `sitemap.xml` in Google Search Console.
 - [ ] Update the Google Business Profile with the same name, phone and website, and upload the new emblem.
-- [ ] Remove `class="review"` from every page `<body>`.
-- [ ] Delete the `<meta name="robots" content="noindex, nofollow">` line from every page (it keeps the preview out of Google).
 - [ ] Final check on a real phone: tap-to-call, menu, form submission arriving in GoHighLevel.
 
-## Logo files (`assets/brand/`)
+## Logo files (`assets/brand/`), concept 4E without laurels
 
 | File | Use |
 |---|---|
-| jonmar-logo-primary.svg | Main logo with stone texture: print, signage, large uses |
-| jonmar-logo-flat.svg | Simplified color version: embroidery, small print, vehicle decals |
-| jonmar-logo-1color.svg | One-color charcoal: stamps, forms, single-color print |
-| jonmar-logo-white.svg | Reversed white on dark backgrounds |
-| jonmar-logo-horizontal.svg | Website header and email signatures |
+| jonmar-logo-primary.svg | Main stacked logo: print, signage, trucks, proposals |
+| jonmar-logo-white.svg | Reversed on dark green or charcoal backgrounds |
+| jonmar-logo-1color.svg | One color: embroidery, stamps, single-color print |
+| jonmar-logo-horizontal.svg | Website header, email signatures, letterhead |
 | jonmar-logo-horizontal-white.svg | Horizontal on dark backgrounds |
-| jonmar-emblem-*.svg | Shield alone: social profile pictures, hats, equipment |
+| jonmar-emblem.svg / -white / -1color | Shield alone: social profile pictures, hats, equipment |
 | favicon.svg | Browser tab icon |
 
-Use the stone texture versions at large sizes only. Below about 120px, or for embroidery, use the flat or one-color version.
+## Photos
+
+The current photos are licensed stock images (Pexels and Unsplash, free for commercial use) chosen to match Texas commercial properties. They are not JonMar job sites. Replace them with real JonMar photography before the site goes live on jonmarservices.com, using the shot list above and the same file names in `assets/img/`.
+
+## Hero video
+
+Save the Flow clip as `assets/video/hero.mp4` (720p, under about 8 MB). The homepage plays it automatically behind the proposal form. Until it exists, the office photo shows instead.
